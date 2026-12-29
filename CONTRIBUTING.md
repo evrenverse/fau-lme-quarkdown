@@ -14,7 +14,8 @@ LME students who are pushing the theme to cover scenarios it doesn't yet handle.
    shellcheck scripts/*.sh tests/*.sh
    ```
 
-   CI runs the same three on every push.
+   CI runs `pytest` and `shellcheck` on pull requests and on pushes to `main`.
+   It does not build the examples, so run `scripts/test.sh` yourself.
 2. **No new TODO / FIXME without an issue.** If you can't fix it now, open an
    issue and link it from the comment.
 3. **Update `CHANGELOG.md`** under `## [Unreleased]` if your change alters
