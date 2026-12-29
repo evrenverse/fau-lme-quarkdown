@@ -271,7 +271,8 @@ themes/fau-lme/
 
 | Quarkdown version | Status | Notes |
 |---|---|---|
-| 2.5.1 | ✅ tested | Latest upstream release. Both examples build; the paged cover title wraps one word differently than on 2.3.1, page count and geometry are identical. |
+| ≥ 2.6.0 | ❌ unsupported | The theme does not build: these versions load only the citation styles they ship, so `lme-alpha` cannot be added. |
+| 2.5.1 | ✅ tested | Newest version the theme works with. Both examples build; the paged cover title wraps one word differently than on 2.3.1, page count and geometry are identical. |
 | 2.3.1 | ✅ tested | Reference target — the slides layer's Reveal geometry shim was written against it. |
 | 2.0.1 | ✅ tested | Original target. The `.qd` API used here is unchanged since. |
 | 2.0.x – 2.5.x (other patches) | ❓ untested | Likely compatible; report regressions via issue. |
