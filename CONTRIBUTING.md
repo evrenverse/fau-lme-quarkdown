@@ -17,8 +17,8 @@ LME students who are pushing the theme to cover scenarios it doesn't yet handle.
    CI runs the same three on every push.
 2. **No new TODO / FIXME without an issue.** If you can't fix it now, open an
    issue and link it from the comment.
-3. **Update `CHANGELOG.md`** under `## [Unreleased]` describing what changed
-   and why. If your change is purely internal (refactor, comment), say so.
+3. **Update `CHANGELOG.md`** under `## [Unreleased]` if your change alters
+   rendered output, describing what changed and why. Other changes need no entry.
 4. **Don't bump `theme.json` `version`** in your PR — releases are cut by
    the maintainer in a separate commit.
 5. **Documentation drift is a PR-blocker.** If you change behaviour, update
@@ -53,7 +53,7 @@ bash scripts/test.sh
 # 3. If you touched the postprocessor, run its suite too
 pytest tests/ -q
 
-# 4. Open a PR with the changelog entry
+# 4. Open a PR, with a changelog entry if rendered output changes
 ```
 
 If you use the theme inside a real document, rebuild that document as well
