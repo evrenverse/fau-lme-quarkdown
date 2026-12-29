@@ -22,13 +22,13 @@
 This is a one-paragraph example abstract that demonstrates the small centered
 bold heading style used for unnumbered front-matter sections.
 
-.formatpagenumber {1}
-.resetpagenumber {1}
-
 .pagemargin {topoutside}
     *.lastheading depth:{1}*
 
 # Introduction
+
+.formatpagenumber {1}
+.resetpagenumber {1}
 
 This chapter exercises the two-line chapter-opening layout: "Chapter N" prefix
 above the bold title with the LaTeX-equivalent vertical drop.

@@ -119,6 +119,15 @@ missing.
    .lmebibliography {refs.bib}
    ```
 
+   In `chapters/ch01.qd`, switch to arabic numbering right after the heading:
+
+   ```qmd
+   # Introduction
+
+   .formatpagenumber {1}
+   .resetpagenumber {1}
+   ```
+
 4. **In your `metadata.qd`:**
 
    ```qmd
@@ -268,7 +277,7 @@ themes/fau-lme/
 | 2.0.x – 2.5.x (other patches) | ❓ untested | Likely compatible; report regressions via issue. |
 | < 2.0.0 | ❌ unsupported | Older Quarkdown lacks `.pageformat`, mirror-position pagemargins, and KaTeX `.texmacro` API. |
 
-Run `bash themes/fau-lme/scripts/test.sh` after upgrading Quarkdown to spot regressions early — the example exercises the cover, math macros, ToC numbering, booktabs tables, citations, and the running header.
+Run `bash themes/fau-lme/scripts/test.sh` after upgrading Quarkdown to spot regressions early — the example exercises the cover, math macros, booktabs tables, citations, and the running header. It has no table of contents, and the script (which needs `pypdf`, see `requirements-dev.txt`) checks only the size of each PDF and the page numbers and running header of the first pages, so look at the pages yourself.
 
 ## Quarkdown-specific gotchas
 
