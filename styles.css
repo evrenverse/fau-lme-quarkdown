@@ -819,36 +819,14 @@ html:not([lang]) .quarkdown { --lme-chapter-word: "Chapter "; }
 }
 
 /* Suppress the running header on front-matter pages.
-   LaTeX uses `\pagestyle{plain}` for front-matter (ToC, list-of-*, abstracts,
-   etc.) — only a centered page number, no chapter-title header. Quarkdown's
-   `.pagemargin {topoutside}` directive in main.qd applies globally (no per-
-   page filter), so PagedJS would emit the running header on every page,
-   including front-matter — where the `lastheading` resolves to whichever
-   front-matter `#!` heading happened to be most recent ("Table of Contents",
-   "Acronyms", …) and looks wrong.
-   Front-matter spans physical pages 2..N where N is the last front-matter
-   page (currently page 17 = roman xvii). Page 1 is the cover (entire
-   margin already suppressed above). The page-number itself stays visible.
-   IMPORTANT: if front-matter pagecount changes (e.g. ToC grows when more
-   chapters are added), the `n` in `:nth-child` must be updated, or this list
-   must be extended. A future fix could use a Quarkdown-emitted body-class
-   on body chapters to scope this without a hard-coded page range. */
-.pagedjs_page[data-page-number="2"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="3"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="4"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="5"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="6"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="7"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="8"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="9"]  .page-margin-top-outside,
-.pagedjs_page[data-page-number="10"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="11"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="12"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="13"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="14"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="15"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="16"] .page-margin-top-outside,
-.pagedjs_page[data-page-number="17"] .page-margin-top-outside {
+   LaTeX uses `\pagestyle{plain}` for front matter (ToC, list-of-*, abstracts,
+   etc.) — only the page number, no chapter-title header. A `.pagemargin` takes
+   effect on the page that declares it, and a `.pagemargin {topoutside}` written
+   just before the first chapter heading still belongs to the last front-matter
+   page, which would then show that page's own heading. So hide the header on
+   every page that comes before the page with chapter 1, however many there are.
+   The page number itself stays visible. */
+.pagedjs_page:has(~ .pagedjs_page h1[data-location="1"]) .page-margin-top-outside {
   display: none !important;
 }
 

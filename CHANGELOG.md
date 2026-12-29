@@ -5,6 +5,15 @@ Format adapted from [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The running header now starts with chapter 1.** It was hidden on physical
+  pages 2 to 17 whatever they contained, so a document with a shorter front
+  matter had no header on its first body pages. It is now hidden on every page
+  before the one that opens chapter 1, however long the front matter is.
+- The example restarts arabic numbering after the first chapter heading, as the
+  Quick start describes, so its introduction is page 1 and its abstract page ii.
+
 ## [0.1.0] — 2026-08-14
 
 First public release.

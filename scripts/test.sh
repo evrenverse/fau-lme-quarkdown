@@ -47,6 +47,17 @@ if [ "$SIZE" -lt 50000 ]; then
   exit 1
 fi
 
+# The running header starts with chapter 1, and so does arabic numbering: page 2
+# is front matter, page 3 opens the chapter, page 4 continues it.
+python3 - "$OUT_PDF" << 'PY'
+import sys, pypdf
+pages = pypdf.PdfReader(sys.argv[1]).pages[1:4]
+tops = [sorted(p.extract_text().split("\n")[0].lower().split()) for p in pages]
+expected = [["ii"], ["1", "introduction"], ["2", "introduction"]]
+if tops != expected:
+    sys.exit(f"FAIL: page tops of pages 2-4 are {tops}, expected {expected}")
+PY
+
 echo "PASS: example built ($SIZE bytes) at $OUT_PDF"
 
 # ── Slides example ────────────────────────────────────────────────────────────
