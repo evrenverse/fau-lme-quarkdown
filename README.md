@@ -77,7 +77,7 @@ missing.
    cp -r fau-lme-quarkdown /path/to/your/project/themes/fau-lme
    ```
 
-2. **Install the bibliography CSL style** into your Quarkdown installation (one-time, idempotent):
+2. **Install the bibliography CSL style** into your Quarkdown installation (idempotent; run it again after every Quarkdown upgrade):
    ```bash
    themes/fau-lme/scripts/install-csl.sh
    ```
@@ -96,8 +96,8 @@ missing.
    .include {frontmatter/cover.qd}
 
    <!-- After cover: page number in the top-outer corner (matches LaTeX
-        \pagestyle{headings}). Page 1 (cover) is auto-suppressed by the
-        theme via a `:first` rule. -->
+        \pagestyle{headings}). styles.css hides it on page 1 (the cover),
+        via `data-page-number="1"`. -->
    .pagemargin {topoutsidecorner}
        .currentpage
 
@@ -158,7 +158,7 @@ missing.
    Date formatting is rendered verbatim — the convention used in the
    chair's LaTeX template is the German long form (`1. Januar 2026`).
 
-6. **Build:** `quarkdown c main.qd --pdf`.
+6. **Build:** `quarkdown c main.qd --pdf --strict --timeout 120`. Without `--strict`, errors only appear as boxes inside the document; the default timeout is 30 seconds.
 
 ## `.lmecover` parameters
 
@@ -256,15 +256,15 @@ themes/fau-lme/
 ├── bibliography.qd        ← .lmebibliography wrapper
 ├── scripts/
 │   └── install-csl.sh     ← Idempotent installer for the CSL style into Quarkdown's JAR
-└── assets/                    ← all placeholders, MIT — swap in your own branding
+└── assets/                    ← terms differ per file, see § Brand assets
     ├── LOGO-PROVENANCE.md     ← sizes, slots, and how to replace them
-    ├── logo-fau-techfak.png   ← upper cover logo slot
-    ├── logo-lme.png           ← lower cover logo slot
+    ├── logo-fau-techfak.png   ← upper cover logo (FAU property, not MIT)
+    ├── logo-lme.png           ← lower cover logo (LME property, not MIT)
     ├── logo-prl.png           ← lab logo slot (slides layer)
     ├── logo-fau-wortmarke.svg ← wordmark slot (slides layer)
     ├── slides-title-bg.jpg    ← title background (slides layer)
     └── csl/
-        └── lme-alpha.csl  ← custom citation style (DIN-1505-derived + per-entry note-field hijack)
+        └── lme-alpha.csl  ← custom citation style (DIN-1505-derived + per-entry note-field hijack), CC-BY-SA 3.0
 ```
 
 ## Compatibility matrix
@@ -314,6 +314,10 @@ a bug worth reporting:
   recto-only chapter starts; Quarkdown's `.pagebreak` is a single break.
 - **`submitted by` is one line**, where LaTeX breaks after `submitted`. The
   trade-off buys a single localization key instead of two half-sentence ones.
+- **The author name on the cover is bold.** LaTeX sets it in regular weight; the
+  emphasis on the name is wanted on a thesis cover (`cover.qd`).
+- **No f-ligatures** (`fi`, `fl`, `ff`). LaTeX fuses them; here the letters stay
+  separate because the fused forms read as a print defect (`styles.css`).
 
 Known limitation: appendix sub-sections lose their numeric label, because
 Quarkdown's `.numbering` cannot be re-targeted mid-document. Cross-references to
@@ -344,18 +348,19 @@ byte-identical to `lmedoc/FAU_TechFak_EN_H_RGB_darkblue-1.png` and
 [`thesis-templates-master.zip`](https://lme.tf.fau.de/wp-content/uploads/2024/06/thesis-templates-master.zip).
 Their intended use is work written under the chair's supervision.
 
-Everything else in `assets/` is a placeholder created for this repository and
-covered by the MIT license. `assets/LOGO-PROVENANCE.md` documents each slot,
-its nominal size, and how to replace it.
+The citation style `assets/csl/lme-alpha.csl` is CC-BY-SA 3.0 (see
+`assets/csl/README.md`). The other images in `assets/` are placeholders created
+for this repository and covered by the MIT license. `assets/LOGO-PROVENANCE.md`
+documents each slot, its nominal size, and how to replace it.
 
 ### Using it outside FAU
 
 Replace both cover logos (keeping their nominal sizes), adjust
-`LOGO-PROVENANCE.md`, and the rest of the theme is yours under MIT. Institution
-marks are commonly licensed for work produced under that institution's
-supervision but not for redistribution inside a public template — so if your
-fork is to carry different branding, confirm the terms with that institution's
-corporate-design office.
+`LOGO-PROVENANCE.md`, and the rest of the theme is yours under MIT (the citation
+style under CC-BY-SA 3.0). Institution marks are commonly licensed for work
+produced under that institution's supervision but not for redistribution inside a
+public template — so if your fork is to carry different branding, confirm the
+terms with that institution's corporate-design office.
 
 ## Contributing
 
