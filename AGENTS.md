@@ -3,7 +3,8 @@
 This repository is a Quarkdown theme — `.qd` sources, CSS and images — plus an
 optional HTML postprocessor. It is not a Python package and has nothing to
 install globally. Do not add a build system, a package manifest, or a
-dependency on any sibling repository.
+dependency on any sibling repository. It needs Quarkdown 2.0.0 to 2.5.1; it does
+not build with 2.6.0 or later.
 
 ## Use it in a document
 
