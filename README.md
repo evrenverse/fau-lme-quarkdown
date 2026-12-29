@@ -292,6 +292,7 @@ This theme was developed against Quarkdown 2.0.1; behaviour may differ in other 
 - **`.captionposition` accepts `top` / `bottom`** (not `default` or other values).
 - **`.texmacro` parameters use LaTeX-style `#1` / `#2`** (not Quarkdown's `.a` syntax).
 - **Quarkdown auto-injects `!important` on every CSS rule** loaded via `.css {.read {...}}`. No need to add it yourself.
+- **Long code blocks can lose lines in the PDF**, without an error: Quarkdown fixed this in 2.6.1, a version the theme does not build with. In the example, 14 of the 60 rows of the long listing are missing with 2.5.1. Count the lines of a long listing in the PDF, or split it into shorter blocks.
 - **`.bibliography style:{X}` is classpath-only**: X must be a CSL file inside `quarkdown-core.jar`, not a filesystem path. Hence `scripts/install-csl.sh`.
 
 ## Deliberate deviations from `lmedoc.cls`
