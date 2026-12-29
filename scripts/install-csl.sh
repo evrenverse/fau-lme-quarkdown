@@ -36,7 +36,7 @@ fi
 
 if [ ! -d "$QUARKDOWN_ROOT" ]; then
     echo "ERROR: Quarkdown install directory not found at: $QUARKDOWN_ROOT" >&2
-    echo "Set QUARKDOWN_ROOT or install Quarkdown first (see scripts/install-quarkdown.sh)." >&2
+    echo "Set QUARKDOWN_ROOT or install Quarkdown first." >&2
     exit 1
 fi
 
